@@ -1,0 +1,25 @@
+<title>Quick Test</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 2rem; background: #f9f9f9; color: #222; }
+  h1 { font-size: 1.5rem; margin-bottom: 1rem; }
+  button { padding: 0.5rem 1rem; font-size: 1rem; cursor: pointer; }
+  pre { background: #eee; padding: 1rem; margin-top: 1rem; border-radius: 4px; max-width: 600px; white-space: pre-wrap; word-wrap: break-word; }
+</style>
+<h1>Quick Test</h1>
+<button id="testBtn">Fetch Backend Root</button>
+<pre id="result">Click the button to test backend response.</pre>
+<script>
+  const btn = document.getElementById('testBtn');
+  const result = document.getElementById('result');
+  btn.onclick = () => {
+    result.textContent = 'Loading...';
+    fetch('/')
+      .then(res => res.json())
+      .then(data => {
+        result.textContent = JSON.stringify(data, null, 2);
+      })
+      .catch(err => {
+        result.textContent = 'Error: ' + err.message;
+      });
+  };
+</script>

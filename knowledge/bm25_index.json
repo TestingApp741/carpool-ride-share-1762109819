@@ -1,0 +1,18 @@
+{
+  "documents": [
+    {
+      "doc_id": "doc::005567e64c048ac70e7980499fec53f4fbd06135",
+      "path": "data/github:240035765/02bec245/app.py",
+      "language": "py",
+      "text": "import os\nimport logging\nfrom flask import Flask, jsonify\nfrom flask_cors import CORS\n\ndef create_app() -> Flask:\n    app = Flask(__name__)\n    CORS(app)\n\n    logging.basicConfig(\n        level=logging.INFO,\n        format='[%(asctime)s] %(levelname)s in %(module)s: %(message)s'\n    )\n    logger = logging.getLogger(__name__)\n    logger.info(\"Starting Carpool backend API (quick test mode)\")\n\n    @app.route(\"/\", methods=[\"GET\"])\n    def index():\n        return jsonify({\n            \"project\": \"Carpool Mobile Application Backend\",\n            \"description\": (\n                \"API backend for a cross-platform carpool app enabling user profiles, \"\n                \"ride matching, scheduling, messaging, GPS tracking, payments, and reviews.\"\n            ),\n            \"status\": \"quick test mode\"\n        })\n\n    return app\n\nif __name__ == \"__main__\":\n    host = os.getenv(\"CARPOOL_APP_HOST\", \"0.0.0.0\")\n    port = int(os.getenv(\"CARPOOL_APP_PORT\", \"8000\"))\n    app = create_app()\n    app.run(host=host, port=port)",
+      "updated_at": "2025-11-02T18:56:30.395692+00:00"
+    },
+    {
+      "doc_id": "doc::d354589ad62a0ced9cb867976e065b74601392f5",
+      "path": "data/github:240035765/02bec245/test_index.html",
+      "language": "html",
+      "text": "<title>Quick Test</title>\n<style>\n  body { font-family: Arial, sans-serif; margin: 2rem; background: #f9f9f9; color: #222; }\n  h1 { font-size: 1.5rem; margin-bottom: 1rem; }\n  button { padding: 0.5rem 1rem; font-size: 1rem; cursor: pointer; }\n  pre { background: #eee; padding: 1rem; margin-top: 1rem; border-radius: 4px; max-width: 600px; white-space: pre-wrap; word-wrap: break-word; }\n</style>\n<h1>Quick Test</h1>\n<button id=\"testBtn\">Fetch Backend Root</button>\n<pre id=\"result\">Click the button to test backend response.</pre>\n<script>\n  const btn = document.getElementById('testBtn');\n  const result = document.getElementById('result');\n  btn.onclick = () => {\n    result.textContent = 'Loading...';\n    fetch('/')\n      .then(res => res.json())\n      .then(data => {\n        result.textContent = JSON.stringify(data, null, 2);\n      })\n      .catch(err => {\n        result.textContent = 'Error: ' + err.message;\n      });\n  };\n</script>",
+      "updated_at": "2025-11-02T18:56:45.445296+00:00"
+    }
+  ]
+}
